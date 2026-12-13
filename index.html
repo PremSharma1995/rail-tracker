@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f6f2" />
+    <meta name="description" content="A modern demo Indian rail journey companion for train status, routes and PNR lookups." />
+    <title>Railway — Your journey, in view</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Railway home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>railway<span class="brand-period">.</span></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#journey">Journey</a>
+          <a class="nav-link" href="#saved">Saved trips</a>
+        </nav>
+        <div class="demo-pill"><span class="live-dot"></span> DEMO MODE</div>
+      </header>
+
+      <main>
+        <section class="intro" id="journey">
+          <div class="intro-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A calmer way to travel</div>
+            <h1>Your journey,<br /><span>in view.</span></h1>
+            <p>Find your train, follow every stop, and travel with a little more certainty.</p>
+          </div>
+          <div class="route-art" aria-hidden="true">
+            <div class="art-sun"></div><div class="art-hill hill-back"></div><div class="art-hill hill-front"></div>
+            <div class="art-track"></div><div class="art-train"><i></i><i></i><i></i><i></i></div>
+            <span class="art-label">THE LONG WAY<br />IS THE GOOD WAY</span>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Journey tools">
+          <div class="search-panel">
+            <div class="panel-topline">
+              <div><span class="section-kicker">PLAN &amp; TRACK</span><h2>Where to?</h2></div>
+              <span class="panel-spark" aria-hidden="true">✳</span>
+            </div>
+            <div class="mode-tabs" role="tablist" aria-label="Choose a search">
+              <button class="mode-tab selected" id="tab-train" type="button" role="tab" aria-selected="true" aria-controls="train-form" data-mode="train"><span class="tab-icon">↗</span> Train</button>
+              <button class="mode-tab" id="tab-station" type="button" role="tab" aria-selected="false" aria-controls="station-form" data-mode="station"><span class="tab-icon">⌖</span> Station</button>
+              <button class="mode-tab" id="tab-route" type="button" role="tab" aria-selected="false" aria-controls="route-form" data-mode="route"><span class="tab-icon">⇄</span> Route</button>
+              <button class="mode-tab" id="tab-pnr" type="button" role="tab" aria-selected="false" aria-controls="pnr-form" data-mode="pnr"><span class="tab-icon">▤</span> PNR</button>
+            </div>
+
+            <form class="search-form" id="train-form" data-search-form="train" role="tabpanel" aria-labelledby="tab-train">
+              <label for="train-query">Train name or number</label>
+              <div class="input-wrap"><span class="field-icon">⌕</span><input id="train-query" name="query" autocomplete="off" placeholder="Try 12951 or Mumbai Rajdhani" /><button class="clear-input" type="button" aria-label="Clear search" hidden>×</button></div>
+              <div class="suggestions" id="train-suggestions" role="listbox" aria-label="Suggested trains"></div>
+              <button class="primary-button" type="submit">Track this train <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <form class="search-form" id="station-form" data-search-form="station" role="tabpanel" aria-labelledby="tab-station" hidden>
+              <label for="station-query">Station name or code</label>
+              <div class="input-wrap"><span class="field-icon">⌕</span><input id="station-query" name="query" autocomplete="off" placeholder="Try Bhopal or NDLS" /></div>
+              <p class="form-hint">See demo trains stopping at a station.</p>
+              <button class="primary-button" type="submit">Find station trains <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <form class="search-form" id="route-form" data-search-form="route" role="tabpanel" aria-labelledby="tab-route" hidden>
+              <div class="route-fields">
+                <div><label for="origin-query">From station</label><div class="input-wrap"><span class="field-icon">●</span><input id="origin-query" name="origin" autocomplete="off" placeholder="e.g. Mumbai Central" /></div></div>
+                <div><label for="destination-query">To station</label><div class="input-wrap"><span class="field-icon">◎</span><input id="destination-query" name="destination" autocomplete="off" placeholder="e.g. New Delhi" /></div></div>
+              </div>
+              <button class="swap-button" type="button" id="swap-route">⇅ Swap stations</button>
+              <p class="form-hint">Find sample trains that stop at both stations.</p>
+              <button class="primary-button" type="submit">Find demo routes <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <form class="search-form" id="pnr-form" data-search-form="pnr" role="tabpanel" aria-labelledby="tab-pnr" hidden>
+              <label for="pnr-query">10-digit PNR number</label>
+              <div class="input-wrap"><span class="field-icon">▤</span><input id="pnr-query" name="query" inputmode="numeric" maxlength="10" placeholder="Enter your PNR number" /></div>
+              <p class="form-hint">Only the sample is supported: <button type="button" class="inline-link" id="sample-pnr">8456123097</button></p>
+              <button class="primary-button" type="submit">Check PNR status <span aria-hidden="true">↗</span></button>
+            </form>
+
+            <div class="quick-picks"><span>QUICK LOOK</span><button type="button" data-train-pick="12951">12951 <span>Rajdhani</span></button><button type="button" data-train-pick="12002">12002 <span>Shatabdi</span></button></div>
+            <div class="search-error" id="search-error" role="status" aria-live="polite"></div>
+          </div>
+          <div class="result-area" id="result-area" aria-live="polite"></div>
+        </section>
+
+        <section class="saved-section" id="saved">
+          <div class="saved-heading">
+            <div><span class="section-kicker">YOUR SHORTLIST</span><h2>Saved journeys</h2></div>
+            <span class="saved-caption">Just for this device <span aria-hidden="true">↗</span></span>
+          </div>
+          <div class="saved-list" id="saved-list"></div>
+        </section>
+      </main>
+      <footer class="footer">
+        <div class="footer-brand"><span class="brand-mark small" aria-hidden="true"><span></span><span></span><span></span></span> railway.</div>
+        <p>Thoughtful tools for the miles between.</p>
+        <span class="footer-disclaimer">Demo experience · Not affiliated with Indian Railways</span>
+      </footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
